@@ -1,0 +1,91 @@
+<Window x:Class="PlaylistDownloader.WizardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Download playlist" Width="580" Height="400" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner">
+    <Grid Background="{StaticResource BgBrush}">
+        <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Stepper -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,14">
+            <TextBlock x:Name="S1" Text="1  Where" Margin="0,0,20,0"/>
+            <TextBlock x:Name="S2" Text="2  Tags &amp; artwork" Margin="0,0,20,0"/>
+            <TextBlock x:Name="S3" Text="3  Format" Margin="0,0,20,0"/>
+            <TextBlock x:Name="S4" Text="4  Ready"/>
+        </StackPanel>
+
+        <!-- Step 1: Where -->
+        <StackPanel x:Name="P1" Grid.Row="1">
+            <TextBlock Text="Where should the songs go?" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12"/>
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="65"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Save to" VerticalAlignment="Center"/>
+                <TextBox x:Name="SaveBox" Grid.Column="1" Margin="0,0,8,0"/>
+                <Button Grid.Column="2" Content="Browse…" Style="{StaticResource SecondaryButton}" Click="BrowseSave_Click"/>
+            </Grid>
+            <TextBlock x:Name="LocHint" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,14"/>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Parallel downloads" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox x:Name="WorkersBox" Width="60" Margin="0,0,10,0"/>
+                <TextBlock Text="Songs you already have are skipped." Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Step 2: Tags & artwork -->
+        <StackPanel x:Name="P2" Grid.Row="1" Visibility="Collapsed">
+            <TextBlock Text="Tags and artwork" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12"/>
+            <CheckBox x:Name="AutoTagBox" Content="Fix tags and artwork after downloading" Margin="0,0,0,12"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Song cover" Width="95" VerticalAlignment="Center"/>
+                <ComboBox x:Name="CoverBox" Width="160"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <TextBlock Text="Playlist art" Width="95" VerticalAlignment="Center"/>
+                <ComboBox x:Name="PlaylistArtBox" Width="160"/>
+            </StackPanel>
+            <CheckBox x:Name="GenresBox" Content="Look up genres (slow)" Margin="0,0,0,8"/>
+            <CheckBox x:Name="M3uBox" Content="Write .m3u8 playlist"/>
+        </StackPanel>
+
+        <!-- Step 3: Format -->
+        <StackPanel x:Name="P3" Grid.Row="1" Visibility="Collapsed">
+            <TextBlock Text="Format" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12"/>
+            <RadioButton x:Name="KeepM4aRadio" Content="Keep as M4A (no conversion — works natively on iPhone, Windows, Android)"
+                         Margin="0,0,0,8" Checked="FormatRadio_Changed"/>
+            <RadioButton x:Name="ConvertRadio" Content="Also make a converted copy:"
+                         Margin="0,0,0,10" Checked="FormatRadio_Changed"/>
+            <StackPanel Orientation="Horizontal" Margin="22,0,0,10">
+                <TextBlock Text="Format" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox x:Name="FmtBox" Width="80" Margin="0,0,14,0"/>
+                <TextBlock Text="kbps" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ComboBox x:Name="BitrateBox" Width="70"/>
+            </StackPanel>
+            <TextBlock Text="Blank uses a format subfolder. Existing audio is skipped." Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="22,0,0,0"/>
+        </StackPanel>
+
+        <!-- Step 4: Ready -->
+        <StackPanel x:Name="P4" Grid.Row="1" Visibility="Collapsed">
+            <TextBlock Text="Ready to start" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"/>
+            <TextBlock x:Name="SummaryText" TextWrapping="Wrap" LineHeight="22"/>
+        </StackPanel>
+
+        <!-- Navigation -->
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <Button Content="Cancel" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" IsCancel="True"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BackBtn" Content="‹ Back" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="Back_Click"/>
+                <Button x:Name="NextBtn" Content="Next ›" Width="110" Style="{StaticResource PrimaryButton}" Click="Next_Click"/>
+            </StackPanel>
+        </Grid>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,17 @@
+name: check
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet build app/PlaylistDownloader.csproj -c Release
+      - run: choco install innosetup --yes --no-progress
+      - run: .\tools\build_installer.ps1
+      - name: test with the bundled FFmpeg
+        run: |
+          $env:PATH = "$PWD\artifacts\installer-payload\tools;$env:PATH"
+          dotnet run --project app/Tests

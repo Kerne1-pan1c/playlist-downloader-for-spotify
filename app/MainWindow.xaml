@@ -1,0 +1,103 @@
+<Window x:Class="PlaylistDownloader.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Playlist Downloader for Spotify"
+        Width="660" Height="640" MinWidth="560" MinHeight="520"
+        WindowStartupLocation="CenterScreen">
+    <Border Background="{StaticResource BgBrush}" Padding="20,16,20,14">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+            <Image x:Name="HeaderIcon" Width="36" Height="36" Margin="0,0,12,0" VerticalAlignment="Center"/>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Playlist Downloader for Spotify" FontSize="20" FontWeight="Bold"/>
+                <TextBlock Text="Paste a Spotify playlist link. Get the songs." Foreground="{StaticResource MutedBrush}" FontSize="12.5"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Main Card -->
+        <Border Grid.Row="1" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource CardBorderBrush}"
+                BorderThickness="1" CornerRadius="10" Padding="16">
+            <StackPanel>
+                <TextBlock Text="Playlist link" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="UrlBox" Grid.Column="0" Margin="0,0,8,0"/>
+                    <Button x:Name="PasteBtn" Grid.Column="1" Content="Paste" Style="{StaticResource SecondaryButton}"
+                            Foreground="{StaticResource AccentBrush}" Click="Paste_Click"/>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBlock Text="Save to" Foreground="{StaticResource MutedBrush}" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="SaveToText" TextTrimming="CharacterEllipsis" MaxWidth="430" Margin="0,0,8,0"/>
+                    <Button x:Name="ChangeSaveBtn" Content="Change…" Style="{StaticResource LinkButton}" Click="ChangeSave_Click"/>
+                </StackPanel>
+
+                <CheckBox x:Name="ConvertCheck" Margin="0,2,0,14" Checked="ConvertCheck_Changed" Unchecked="ConvertCheck_Changed"/>
+
+                <Button x:Name="DownloadBtn" Content="Download" Height="40" FontSize="14"
+                        Style="{StaticResource PrimaryButton}" Click="Download_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Active Progress (shown while running or after a run) -->
+        <StackPanel x:Name="ProgressPanel" Grid.Row="2" Margin="0,14,0,0" Visibility="Collapsed">
+            <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="ProgressTitle" Grid.Column="0" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Button x:Name="OpenFolderBtn" Grid.Column="1" Content="Open folder" Style="{StaticResource SecondaryButton}"
+                        Foreground="{StaticResource AccentBrush}" Margin="0,0,8,0" Click="OpenFolder_Click"/>
+                <Button x:Name="StopBtn" Grid.Column="2" Content="Stop" Style="{StaticResource SecondaryButton}"
+                        Foreground="#FF8080" BorderBrush="#6E3535" Click="Stop_Click"/>
+            </Grid>
+            <ProgressBar x:Name="Bar" Height="6" Minimum="0" Maximum="1" Value="0"
+                         Background="#2A2A2A" Foreground="{StaticResource AccentBrush}" BorderThickness="0"/>
+            <TextBlock x:Name="ProgressDetail" Foreground="{StaticResource MutedBrush}" FontSize="12"
+                       TextTrimming="CharacterEllipsis" Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Log Header -->
+        <Grid Grid.Row="3" Margin="0,14,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="FolderLabel" Grid.Column="0" Text="Playlist folder: none yet"
+                       Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            <Button Grid.Column="1" Content="Clear" Style="{StaticResource SecondaryButton}" Padding="10,4" Margin="0,0,6,0" Click="Clear_Click"/>
+            <Button Grid.Column="2" Content="Save log…" Style="{StaticResource SecondaryButton}" Padding="10,4" Click="SaveLog_Click"/>
+        </Grid>
+
+        <!-- Log Box -->
+        <Border Grid.Row="4" Background="#161616" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8">
+            <RichTextBox x:Name="LogBox" Background="Transparent" Foreground="#D4D4D4" BorderThickness="0"
+                         FontFamily="Consolas" FontSize="12" IsReadOnly="True" VerticalScrollBarVisibility="Auto" Padding="8">
+                <FlowDocument PagePadding="0"/>
+            </RichTextBox>
+        </Border>
+
+        <!-- Footer -->
+        <Grid Grid.Row="5" Margin="0,10,0,0">
+            <Button x:Name="SettingsButton" Content="Settings" Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Click="Settings_Click"/>
+            <Button Content="Help" Style="{StaticResource LinkButton}" HorizontalAlignment="Right" Click="Help_Click"/>
+        </Grid>
+    </Grid>
+    </Border>
+</Window>

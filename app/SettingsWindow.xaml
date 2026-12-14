@@ -1,0 +1,116 @@
+<Window x:Class="PlaylistDownloader.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings" Width="560" Height="420" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner">
+    <Grid Background="{StaticResource BgBrush}" Margin="0" >
+        <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="0" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource CardBorderBrush}">
+            <!-- Download Tab -->
+            <TabItem Header="Download">
+                <StackPanel Margin="14">
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="125"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Save to" VerticalAlignment="Center"/>
+                        <TextBox x:Name="SaveBox" Grid.Column="1" Margin="0,0,8,0"/>
+                        <Button Grid.Column="2" Content="Browse…" Style="{StaticResource SecondaryButton}" Click="BrowseSave_Click"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <TextBlock Text="Parallel downloads" Width="125" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="WorkersBox" Width="60" Margin="0,0,10,0"/>
+                        <TextBlock Text="More is faster, but YouTube may block you." Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Border BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="YouTube sign-in (optional)" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                            <TextBlock Text="Only needed for age-restricted songs. Without it those songs are skipped."
+                                       Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,0,0,10"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock Text="Sign in with" Width="85" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="YtBox" Width="140" Margin="0,0,8,0" SelectionChanged="YtBox_Changed"/>
+                                <Button Content="Sign in to YouTube…" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="YtSignIn_Click"/>
+                                <Button Content="Check" Style="{StaticResource SecondaryButton}" Click="YtCheck_Click"/>
+                            </StackPanel>
+                            <TextBlock x:Name="YtStatus" Text="YouTube: not checked" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="List the songs only" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" Click="ListOnly_Click"/>
+                        <TextBlock Text="Reads the playlist without downloading." Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Tags & artwork Tab -->
+            <TabItem Header="Tags &amp; artwork">
+                <StackPanel Margin="14">
+                    <CheckBox x:Name="AutoTagBox" Content="Fix tags and artwork after downloading" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Song cover" Width="100" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="CoverBox" Width="160" Margin="0,0,10,0" SelectionChanged="CoverBox_Changed"/>
+                        <TextBlock Text="size" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <ComboBox x:Name="CoverSizeBox" Width="75"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="Playlist art" Width="100" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="PlaylistArtBox" Width="160"/>
+                    </StackPanel>
+                    <CheckBox x:Name="GenresBox" Content="Look up genres (slow)" Margin="0,0,0,8"/>
+                    <CheckBox x:Name="KeepBox" Content="Don't overwrite existing tags" Margin="0,0,0,8"/>
+                    <CheckBox x:Name="M3uBox" Content="Write .m3u8 playlist in Spotify order"/>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Convert Tab -->
+            <TabItem Header="Convert">
+                <StackPanel Margin="14">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Format" Width="60" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="FmtBox" Width="80" Margin="0,0,14,0" SelectionChanged="FmtBox_Changed"/>
+                        <TextBlock Text="kbps" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <ComboBox x:Name="BitrateBox" Width="70" Margin="0,0,14,0"/>
+                        <TextBlock Text="Sample rate" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <ComboBox x:Name="RateBox" Width="80"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <CheckBox x:Name="NormBox" Content="Normalise loudness" Margin="0,0,20,0"/>
+                        <CheckBox x:Name="EmbedCoverBox" Content="Embed cover art"/>
+                    </StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="95"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Output folder" VerticalAlignment="Center"/>
+                        <TextBox x:Name="ConvOutBox" Grid.Column="1" Margin="0,0,8,0"/>
+                        <Button Grid.Column="2" Content="Browse…" Style="{StaticResource SecondaryButton}" Click="BrowseConvOut_Click"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Convert" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="Convert_Click"/>
+                        <Button Content="Redo existing…" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" Click="Redo_Click"/>
+                        <TextBlock Text="Convert skips existing audio." Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="1" Margin="0,12,0,0">
+            <TextBlock Text="Changes are saved automatically." Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+            <Button Content="Done" Width="88" Height="32" Style="{StaticResource PrimaryButton}"
+                    HorizontalAlignment="Right" Click="Done_Click"/>
+        </Grid>
+        </Grid>
+    </Grid>
+</Window>

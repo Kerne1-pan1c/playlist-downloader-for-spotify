@@ -1,0 +1,27 @@
+# local settings (contain your playlist link and paths)
+spotify_dl_gui.json
+# downloads, if you point the output at this folder
+*.m4a
+*.mp3
+*.opus
+*.ogg
+*.flac
+*.wav
+_part_*
+_done.jsonl
+_tracks.json
+_playlist.json
+# build output
+artifacts/
+app/bin/
+app/obj/
+app/publish/
+app/publish-self-contained/
+app/Tests/bin/
+app/Tests/obj/
+*.user
+# os
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/
