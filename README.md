@@ -3,27 +3,27 @@
 Paste a public Spotify playlist link, get the songs as tagged files on your PC.
 A small Windows app; no Spotify account needed.
 
-### [⬇ Download for Windows](https://github.com/NuggetsNZ/playlist-downloader-for-spotify/releases/latest)
+### [⬇ Download for Windows](https://github.com/Kerne1-pan1c/playlist-downloader-for-spotify/releases/latest)
 
 ![The Playlist Downloader for Spotify window](docs/images/main-window.png)
 
-## Use it
+## Use
 
 1. Run the setup file from the link above (Windows 10 or 11, 64-bit).
-2. Paste a playlist link and press **Download**. The first time, a short setup asks where to save.
-3. Press **Open folder** when it is done.
+2. Paste a playlist link and press **Download**. On first run, a short wizard asks about the save folder, tags and conversion.
+3. Press **Open folder** when it is done to view the downloaded playlist files.
 
 The setup file is not code-signed, so Windows may say "Windows protected your PC".
 Choose **More info → Run anyway** if you trust it, or [build it yourself](#build-it-yourself).
 
-## What you get
+## Functionality
 
 - M4A files with title, artist, album, year, track number and cover art
 - Playlist art and an `.m3u8` file in the playlist's order
 - Stop any time; running it again only fetches what is missing
 - Optional copies in MP3, AAC, Opus, Ogg, FLAC, ALAC or WAV
 
-## Know before you start
+## Caveats
 
 - The songs come from **YouTube Music**, not Spotify. Each one is matched by title, artist and
   length. Check the yellow lines: a live version or remix can slip through.
