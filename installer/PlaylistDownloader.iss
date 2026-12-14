@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.1.1"
 #endif
 #ifndef PayloadDir
   #error "Pass /DPayloadDir=<installer payload directory>."
@@ -42,4 +42,6 @@ Name: "{userprograms}\Playlist Downloader for Spotify"; Filename: "{app}\Playlis
 Name: "{autodesktop}\Playlist Downloader for Spotify"; Filename: "{app}\PlaylistDownloader.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\PlaylistDownloader.exe"; Description: "Launch Playlist Downloader for Spotify"; Flags: postinstall nowait skipifsilent
+; Started through Explorer so the app does not inherit Setup's RedirectionGuard, which would stop
+; it and its helpers from following the user's own folder links.
+Filename: "{win}\explorer.exe"; Parameters: """{app}\PlaylistDownloader.exe"""; Description: "Launch Playlist Downloader for Spotify"; Flags: postinstall nowait skipifsilent

@@ -56,6 +56,19 @@ async Task<bool> Decodes(string path)
     return code == 0 && error.Trim().Length == 0;
 }
 
+await Test("helpers do not get the user's PATH", async dir =>
+{
+    var before = Environment.GetEnvironmentVariable("PATH");
+    Environment.SetEnvironmentVariable("PATH", dir + ";" + before);
+    try
+    {
+        var cmd = Path.Combine(Environment.SystemDirectory, "cmd.exe");
+        var (_, seen, _) = await Common.Run(cmd, ["/d", "/c", "echo %PATH%"], CancellationToken.None);
+        if (seen.Contains(dir, StringComparison.OrdinalIgnoreCase)) throw new Exception("helper saw " + dir);
+    }
+    finally { Environment.SetEnvironmentVariable("PATH", before); }
+});
+
 await Test("playlist links", _ =>
 {
     var id = new string('a', 22);

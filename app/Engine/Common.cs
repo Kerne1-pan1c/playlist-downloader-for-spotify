@@ -162,6 +162,10 @@ public static partial class Common
         };
         foreach (var a in args) info.ArgumentList.Add(a);
         info.Environment["PYTHONIOENCODING"] = "utf-8";
+        // The helpers get only their own folder and Windows. yt-dlp walks PATH, and one folder
+        // it may not enter (WinError 448 on another program's junction) fails every download.
+        info.Environment["PATH"] = string.Join(';', Path.GetDirectoryName(Path.GetFullPath(exe)),
+            Environment.SystemDirectory, Environment.GetFolderPath(Environment.SpecialFolder.Windows));
         using var process = Process.Start(info) ?? throw new AppError($"Couldn't start {Path.GetFileName(exe)}.");
         var output = process.StandardOutput.ReadToEndAsync(CancellationToken.None);
         var error = process.StandardError.ReadToEndAsync(CancellationToken.None);
