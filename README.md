@@ -1,4 +1,6 @@
-# Playlist Downloader for Spotify
+<p align="center"><img src="docs/images/logo.png" width="112" alt="Logo"></p>
+
+<h1 align="center">Playlist Downloader for Spotify</h1>
 
 Paste a public Spotify playlist link, get the songs as tagged files on your PC.
 A small Windows app; no Spotify account needed.
@@ -22,6 +24,16 @@ Choose **More info → Run anyway** if you trust it, or [build it yourself](#bui
 - Playlist art and an `.m3u8` file in the playlist's order
 - Stop any time; running it again only fetches what is missing
 - Optional copies in MP3, AAC, Opus, Ogg, FLAC, ALAC or WAV
+
+## Screenshots
+
+| First run: where to save | Tags and artwork |
+|---|---|
+| ![First-run setup](docs/images/wizard-1.png) | ![Tags and artwork settings](docs/images/settings-tags.png) |
+
+**Convert to other formats**
+
+<img src="docs/images/settings-convert.png" width="560" alt="Convert settings">
 
 ## Caveats
 
